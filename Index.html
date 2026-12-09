@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Xsource</title>
+<link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23000'/%3E%3Ctext x='50' y='72' font-size='70' fill='%23fff' text-anchor='middle' font-weight='900'%3EX%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<!-- ===== WELCOME OVERLAY ===== -->
+<div class="welcome-overlay" id="welcomeOverlay" style="display:none">
+  <div class="welcome-card">
+    <div class="welcome-inner">
+      <button class="welcome-skip" id="welcomeSkip">
+        <svg viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+      </button>
+      <div class="welcome-head">
+        <div class="welcome-icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+        <div>
+          <div class="welcome-label">Saluran Resmi</div>
+          <div class="welcome-title" id="welcomeTitle">Saluran jaxxy</div>
+        </div>
+      </div>
+      <div class="welcome-text" id="welcomeMessage">Untuk dukungan jangan lupa ikuti CH WA saya.</div>
+      <div class="welcome-link-box">
+        <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <a class="welcome-link" id="welcomeLink" href="#" target="_blank">—</a>
+      </div>
+      <a class="welcome-btn" id="welcomeBtn" href="#" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        Ikuti Channel WA
+      </a>
+      <div>
+        <div class="welcome-progress-top"><span>Menutup otomatis</span><span id="welcomeCountdown">5s</span></div>
+        <div class="welcome-progress-bar"><div class="welcome-progress-fill" id="welcomeProgressFill"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== LOADER ===== -->
+<div class="loader-wrap" id="loader">
+  <div class="logo-ring">
+    <svg class="ring" viewBox="0 0 200 200">
+      <circle class="ring-track" cx="100" cy="100" r="90"/>
+      <circle class="ring-progress" cx="100" cy="100" r="90"/>
+    </svg>
+    <div class="logo-circle" id="logoCircle"><span>X</span></div>
+  </div>
+  <div class="brand-block">
+    <div class="brand-name">Xsource</div>
+    <div class="brand-sub">Loading</div>
+  </div>
+  <div class="progress-block">
+    <div class="progress-top"><span>Initializing</span><span id="progressPercent">0%</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ===== APP ===== -->
+<div class="app" id="app">
+
+  <!-- HOME -->
+  <section class="page active" data-page="home">
+    <div class="top-bar">
+      <button class="icon-btn" id="menuBtn">
+        <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+      <div class="top-title">Xsource</div>
+      <div style="width:36px"></div>
+    </div>
+    <div class="banner" id="homeBanner">
+      <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=80" alt="Banner">
+      <div class="banner-caption"><div class="title">Welcome to Xsource</div><div class="sub">Premium Coding System</div></div>
+    </div>
+    <div class="user-bar">
+      <div class="user-info">
+        <div class="avatar" id="userAvatar">?</div>
+        <div>
+          <div class="user-name" id="userName">Guest</div>
+          <div class="user-role" id="userRole">Guest</div>
+        </div>
+      </div>
+      <div class="clock" id="clock">--:--:--</div>
+    </div>
+    <section class="section">
+      <div class="section-title">Redeem Code</div>
+      <div class="card">
+        <div class="card-desc">Masukkan kode akses untuk membuka fitur premium.</div>
+        <form class="redeem-form" id="redeemForm">
+          <input class="input" type="text" id="redeemInput" placeholder="XSOURCE-XXXX" maxlength="24" autocomplete="off">
+          <button class="btn" type="submit" style="width:auto">Redeem</button>
+        </form>
+        <div class="form-msg" id="redeemMsg"></div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="section-title">Notifikasi</div>
+      <div class="notif-list" id="notifList"></div>
+    </section>
+    <footer class="footer">&copy; <span class="accent">@jaxxy</span> — All Rights Reserved</footer>
+  </section>
+
+  <!-- GG -->
+  <section class="page" data-page="gg">
+    <div class="page-header">
+      <button class="icon-btn menu-trigger"><svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      <div class="page-title">GG</div>
+      <div class="spacer"></div>
+    </div>
+    <div class="card">
+      <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:#fff">Hallo, Welcome</div>
+      <div class="card-desc">Ya, welcome di web kumpulan source terbaik. Bisa request web juga. Kami mengambil dengan tools yang kami punya. Kami juga tidak bertanggung jawab kalau owner web yang Anda suruh kami ambil web-nya marah. Semoga betah ya di web ini.</div>
+    </div>
+    <div class="section-title">Developer</div>
+    <div class="card"><div style="display:flex;gap:12px;align-items:center"><div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#2a2a2a,#000);border:1.5px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:18px">J</div><div><div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:800">jaxxy</div><div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)">Bos Besar</div></div></div></div>
+    <div class="card"><div style="display:flex;gap:12px;align-items:center"><div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#2a2a2a,#000);border:1.5px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:18px">X</div><div><div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:800">Xio</div><div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)">Support System</div></div></div></div>
+    <div class="card"><div style="display:flex;gap:12px;align-items:center"><div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#2a2a2a,#000);border:1.5px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:18px">N</div><div><div style="font-family:'Syne',sans-serif;font-size:14px;font-weight:800">Nuix</div><div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)">Partners</div></div></div></div>
+    <footer class="footer">&copy; <span class="accent">@jaxxy</span></footer>
+  </section>
+
+  <!-- REQUEST -->
+  <section class="page" data-page="request">
+    <div class="page-header">
+      <button class="icon-btn menu-trigger"><svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      <div class="page-title">Request Scrape</div>
+      <div class="spacer"></div>
+    </div>
+    <div class="card">
+      <div class="card-desc">Masukkan URL web yang ingin diambil source-nya, dan nama Anda.</div>
+      <div class="form-row"><label class="form-label">URL Web</label><input class="input" type="url" id="reqUrl" placeholder="https://contoh.com"></div>
+      <div class="form-row"><label class="form-label">Nama Anda</label><input class="input" type="text" id="reqNama" maxlength="24"></div>
+      <div class="form-msg" id="reqMsg"></div>
+      <button class="btn" id="reqSubmit">Kirim Request</button>
+    </div>
+    <footer class="footer">&copy; <span class="accent">@jaxxy</span></footer>
+  </section>
+
+  <!-- ROOM -->
+  <section class="page" data-page="room">
+    <div class="page-header">
+      <button class="icon-btn menu-trigger"><svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      <div class="page-title">Room Source Web</div>
+      <div class="spacer"></div>
+    </div>
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input class="search-input" id="roomSearch" placeholder="Cari nama atau URL web...">
+    </div>
+    <div class="source-grid" id="sourceGrid"></div>
+    <div class="pagination">
+      <button class="page-btn" id="roomPrev">Prev</button>
+      <div class="page-indicator" id="roomIndicator">1 / 1</div>
+      <button class="page-btn" id="roomNext">Next</button>
+    </div>
+    <footer class="footer">&copy; <span class="accent">@jaxxy</span></footer>
+  </section>
+
+  <!-- AKUN -->
+  <section class="page" data-page="akun">
+    <div class="page-header">
+      <button class="icon-btn menu-trigger"><svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      <div class="page-title">Akun Anda</div>
+      <div class="spacer"></div>
+    </div>
+    <div id="akunGuestPage" class="card">
+      <div class="card-desc">Login atau daftar. Guest tetap bisa lihat, tapi request/redeem wajib login.</div>
+      <div class="form-row"><label class="form-label">Email</label><input class="input" type="email" id="authEmail" autocomplete="email"></div>
+      <div class="form-row"><label class="form-label">Password</label><input class="input" type="password" id="authPassword" autocomplete="current-password"></div>
+      <div class="form-row"><label class="form-label">Username (khusus daftar)</label><input class="input" type="text" id="authUsername" maxlength="20"></div>
+      <div class="form-msg" id="authMsg"></div>
+      <div style="display:flex;gap:8px">
+        <button class="btn" id="authLogin">Login</button>
+        <button class="btn-ghost" id="authRegister">Daftar</button>
+      </div>
+    </div>
+    <div id="akunProfilePage" class="hidden" style="display:flex;flex-direction:column;gap:12px">
+      <div class="profile-header">
+        <div class="profile-avatar-wrap">
+          <div class="profile-avatar" id="profileAvatar">?</div>
+          <button class="avatar-edit-btn" id="avatarEditBtn">
+            <svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="4"/></svg>
+          </button>
+          <input type="file" id="avatarFileInput" accept="image/*" class="hidden">
+        </div>
+        <div class="profile-name" id="profileName">Guest</div>
+        <div class="profile-role-badge" id="profileRoleBadge">Member</div>
+        <div class="profile-bio" id="profileBio">Belum ada bio.</div>
+      </div>
+      <div class="card">
+        <div class="form-row"><label class="form-label">Nama</label><input class="input" type="text" id="editNama" maxlength="24"></div>
+        <div class="form-row"><label class="form-label">Bio</label><textarea class="textarea" id="editBio" maxlength="120"></textarea></div>
+        <div class="form-row"><label class="form-label">Role</label><input class="input" type="text" id="editRole" disabled></div>
+        <button class="btn" id="profileSave">Simpan Perubahan</button>
+        <button class="btn-ghost" id="logoutBtn">Logout</button>
+      </div>
+      <div class="section-title">Statistik Penggunaan</div>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-value" id="statRequest">0</div><div class="stat-label">Request</div></div>
+        <div class="stat-box"><div class="stat-value" id="statScrape">0</div><div class="stat-label">Scrape</div></div>
+        <div class="stat-box"><div class="stat-value" id="statRedeem">0</div><div class="stat-label">Redeem</div></div>
+      </div>
+    </div>
+    <footer class="footer">&copy; <span class="accent">@jaxxy</span></footer>
+  </section>
+
+  <!-- STAFF -->
+  <section class="page" data-page="staff">
+    <div class="page-header">
+      <button class="icon-btn menu-trigger"><svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      <div class="page-title">Kode Staff</div>
+      <div class="spacer"></div>
+    </div>
+    <div class="card">
+      <div class="card-desc">Masukkan kode 5 digit yang dibuat owner jaxxy.</div>
+      <div class="form-row"><label class="form-label">Kode Staff (5 digit)</label><input class="input" id="staffCode" maxlength="5" inputmode="numeric" style="letter-spacing:8px;text-align:center"></div>
+      <div class="form-msg" id="staffMsg"></div>
+      <button class="btn" id="staffSubmit">Konfirmasi</button>
+    </div>
+    <footer class="footer">&copy; <span class="accent">@jaxxy</span></footer>
+  </section>
+
+  <!-- SYARAT -->
+  <section class="page" data-page="syarat">
+    <div class="page-header">
+      <button class="icon-btn menu-trigger"><svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      <div class="page-title">Syarat Source Request</div>
+      <div class="spacer"></div>
+    </div>
+    <div class="card"><div style="display:flex;gap:10px"><div style="width:26px;height:26px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:12px;flex-shrink:0">1</div><div><div style="font-size:12px;font-weight:700;color:#fff;margin-bottom:3px">Tanpa Captcha / Cloudflare</div><div class="card-desc">Web sumber tidak boleh memiliki captcha atau proteksi Cloudflare.</div></div></div></div>
+    <div class="card"><div style="display:flex;gap:10px"><div style="width:26px;height:26px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:12px;flex-shrink:0">2</div><div><div style="font-size:12px;font-weight:700;color:#fff;margin-bottom:3px">Harus Bisa Ditembus</div><div class="card-desc">Jika web pakai ID atau proteksi lain, pastikan masih bisa ditembus.</div></div></div></div>
+    <div class="card"><div style="display:flex;gap:10px"><div style="width:26px;height:26px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:12px;flex-shrink:0">3</div><div><div style="font-size:12px;font-weight:700;color:#fff;margin-bottom:3px">Rename Total</div><div class="card-desc">Kalau mau rename source, jangan hanya ubah nama. Ubah bentuk dan struktur agar tidak dikenali sumber asli.</div></div></div></div>
+    <footer class="footer">&copy; <span class="accent">@jaxxy</span></footer>
+  </section>
+
+  <!-- ADMIN -->
+  <section class="page" data-page="admin">
+    <div class="page-header">
+      <button class="icon-btn menu-trigger"><svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      <div class="page-title">Admin Panel</div>
+      <div class="spacer"></div>
+    </div>
+    <div class="panel-grid" id="adminMenu">
+      <button class="panel-card" data-admin-action="source"><div class="pc-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div><div class="pc-title">Add Source</div><div class="pc-desc">Tambah source.</div></button>
+      <button class="panel-card" data-admin-action="redeem"><div class="pc-icon"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13"/></svg></div><div class="pc-title">Add Redeem</div><div class="pc-desc">Buat kode redeem.</div></button>
+    </div>
+    <div class="panel-view" data-admin-view="source">
+      <button class="back-inline" data-admin-back><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Kembali</button>
+      <div class="card">
+        <div class="section-title">Tambah Source</div>
+        <div class="form-row"><label class="form-label">Nama Web</label><input class="input" id="adSrcName" maxlength="30"></div>
+        <div class="form-row"><label class="form-label">URL Web</label><input class="input" id="adSrcUrl" type="url"></div>
+        <div class="form-row"><label class="form-label">Link Download</label><input class="input" id="adSrcLink" type="url"></div>
+        <div class="form-row"><label class="form-label">Banner (JPG)</label><input class="input" id="adSrcImage" type="file" accept="image/*"></div>
+        <div class="form-row"><label class="form-label">Role Khusus</label><select class="select" id="adSrcRole"><option value="">Semua Role</option></select></div>
+        <div class="form-msg" id="adSrcMsg"></div>
+        <button class="btn" id="adSrcSubmit">Tambah</button>
+      </div>
+    </div>
+    <div class="panel-view" data-admin-view="redeem">
+      <button class="back-inline" data-admin-back><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Kembali</button>
+      <div class="card">
+        <div class="section-title">Tambah Kode Redeem</div>
+        <div class="form-row"><label class="form-label">Nama Kode</label><input class="input" id="adRedeemName" maxlength="30"></div>
+        <div class="form-row"><label class="form-label">Kode</label><input class="input" id="adRedeemCode" maxlength="24" style="text-transform:uppercase"></div>
+        <div class="form-row"><label class="form-label">Hadiah</label><select class="select" id="adRedeemReward"><option>Premium</option><option>Pro</option><option>VIP</option><option>Gold</option></select></div>
+        <div class="form-row"><label class="form-label">Limit (0 = unlimited)</label><input class="input" id="adRedeemLimit" type="number" min="0" value="0"></div>
+        <div class="form-row"><label class="form-label">Durasi jam (0 = permanen)</label><input class="input" id="adRedeemDur" type="number" min="0" value="0"></div>
+        <div class="form-msg" id="adRedeemMsg"></div>
+        <button class="btn" id="adRedeemSubmit">Simpan</button>
+      </div>
+    </div>
+    <footer class="footer">&copy; <span class="accent">@jaxxy</span></footer>
+  </section>
+
+  <!-- OWNER -->
+  <section class="page" data-page="owner">
+    <div class="page-header">
+      <button class="icon-btn menu-trigger"><svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      <div class="page-title">Owner Panel</div>
+      <div class="spacer"></div>
+    </div>
+    <div class="panel-grid" id="ownerMenu">
+      <button class="panel-card" data-owner-action="request"><div class="pc-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div class="pc-title">Request</div><div class="pc-desc">Terima/tolak.</div></button>
+      <button class="panel-card" data-owner-action="source"><div class="pc-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div><div class="pc-title">Add Source</div><div class="pc-desc">Source baru.</div></button>
+      <button class="panel-card" data-owner-action="staff"><div class="pc-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/></svg></div><div class="pc-title">Add Staff</div><div class="pc-desc">Kode staff.</div></button>
+      <button class="panel-card" data-owner-action="redeem"><div class="pc-icon"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13"/></svg></div><div class="pc-title">Add Redeem</div><div class="pc-desc">Kode redeem.</div></button>
+      <button class="panel-card danger" data-owner-action="delete"><div class="pc-icon"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></div><div class="pc-title">Hapus Source</div><div class="pc-desc">Hapus custom.</div></button>
+      <button class="panel-card" data-owner-action="notif"><div class="pc-icon"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21a2 2 0 0 0 4 0"/></svg></div><div class="pc-title">Add Notif</div><div class="pc-desc">Kirim notif.</div></button>
+      <button class="panel-card" data-owner-action="banner"><div class="pc-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 15l-5-5-9 9"/></svg></div><div class="pc-title">Set Banner</div><div class="pc-desc">JPG / MP4.</div></button>
+      <button class="panel-card" data-owner-action="icon"><div class="pc-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg></div><div class="pc-title">Set Icon</div><div class="pc-desc">JPG / MP4.</div></button>
+      <button class="panel-card" data-owner-action="users"><div class="pc-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div class="pc-title">User</div><div class="pc-desc">Lihat & block.</div></button>
+    </div>
+
+    <div class="panel-view" data-owner-view="request">
+      <button class="back-inline" data-owner-back><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Kembali</button>
+      <div class="section-title">Daftar Request</div>
+      <div id="ownerReqList"></div>
+    </div>
+    <div class="panel-view" data-owner-view="source">
+      <button class="back-inline" data-owner-back><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Kembali</button>
+      <div class="card">
+        <div class="section-title">Tambah Source</div>
+        <div class="form-row"><label class="form-label">Nama Web</label><input class="input" id="owSrcName" maxlength="30"></div>
+        <div class="form-row"><label class="form-label">URL Web</label><input class="input" id="owSrcUrl" type="url"></div>
+        <div class="form-row"><label class="form-label">Link Download</label><input class="input" id="owSrcLink" type="url"></div>
+        <div class="form-row"><label class="form-label">Banner (JPG)</label><input class="input" id="owSrcImage" type="file" accept="image/*"></div>
+        <div class="form-row"><label class="form-label">Role Khusus</label><select class="select" id="owSrcRole"><option value="">Semua Role</option></select></div>
+        <div class="form-msg" id="owSrcMsg"></div>
+        <button class="btn" id="owSrcSubmit">Tambah</button>
+      </div>
+    </div>
+    <div class="panel-view" data-owner-view="staff">
+      <button class="back-inline" data-owner-back><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Kembali</button>
+      <div class="card">
+        <div class="section-title">Generate Staff Code</div>
+        <div class="form-row"><label class="form-label">Nama Staff</label><input class="input" id="owStaffName" maxlength="24"></div>
+        <div class="form-row"><label class="form-label">Nama Role</label><input class="input" id="owStaffRoleName" maxlength="20"></div>
+        <div class="form-row"><label class="form-label">Durasi jam (0 = permanen)</label><input class="input" id="owStaffDur" type="number" min="0" value="0"></div>
+        <div class="form-row"><label class="form-label">Kode (otomatis)</label><input class="input" id="owStaffCodeAuto" readonly style="letter-spacing:8px;text-align:center;opacity:.7"></div>
+        <div class="form-msg" id="owStaffMsg"></div>
+        <button class="btn" id="owStaffGenerate">Generate</button>
+      </div>
+      <div class="section-title">Daftar Staff Code</div>
+      <div id="staffCodeList"></div>
+    </div>
+    <div class="panel-view" data-owner-view="redeem">
+      <button class="back-inline" data-owner-back><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Kembali</button>
+      <div class="card">
+        <div class="section-title">Tambah Kode Redeem</div>
+        <div class="form-row"><label class="form-label">Nama Kode</label><input class="input" id="owRedeemName" maxlength="30"></div>
+        <div class="form-row"><label class="form-label">Kode</label><input class="input" id="owRedeemCode" maxlength="24" style="text-transform:uppercase"></div>
+        <div class="form-row"><label class="form-label">Hadiah</label><select class="select" id="owRedeemReward"><option>Premium</option><option>Pro</option><option>VIP</option><option>Gold</option></select></div>
+        <div class="form-row"><label class="form-label">Limit</label><input class="input" id="owRedeemLimit" type="number" min="0" value="0"></div>
+        <div class="form-row"><label class="form-label">Durasi jam</label><input class="input" id="owRedeemDur" type="number" min="0" value="0"></div>
+        <div class="form-msg" id="owRedeemMsg"></div>
+        <button class="btn" id="owRedeemSubmit">Simpan</button>
+      </div>
+      <div class="section-title">Daftar Redeem</div>
+      <div id="redeemCodeList"></div>
+    </div>
+    <div class="panel-view" data-owner-view="delete">
+      <button class="back-inline" data-owner-back><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Kembali</button>
+      <div class="section-title">Source Custom</div>
+      <div id="deleteSourceList"></div>
+    </div>
+    <div class="panel-view" data-owner-view="notif">
+      <button class="back-inline" data-owner-back><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Kembali</button>
+      <div class="card">
+        <div class="section-title">Kirim Notifikasi</div>
+        <div class="form-row"><label class="form-label">Judul</label><input class="input" id="notifTitle" maxlength="30"></div>
+        <div class="form-row"><label class="form-label">Isi</label><textarea class="textarea" id="notifText" maxlength="120"></textarea></div>
+        <div class="form-msg" id="notifMsg"></div>
+        <button class="btn" id="notifAddBtn">Kirim</button>
+      </div>
+      <div class="section-title">Daftar Notif</div>
+      <div id="notifOwnerList"></div>
+    </div>
+    <div class="panel-view" data-owner-view="banner">
+      <button class="back-inline" data-owner-back><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Kembali</button>
+      <div class="card">
+        <div class="section-title">Set Banner (JPG/MP4)</div>
+        <div class="form-row"><label class="form-label">File</label><input class="input" id="bannerFile" type="file" accept="image/*,video/mp4"></div>
+        <div class="form-msg" id="bannerMsg"></div>
+        <button class="btn" id="bannerUpload">Upload</button>
+        <div id="bannerPreview"></div>
+      </div>
+    </div>
+    <div class="panel-view" data-owner-view="icon">
+      <button class="back-inline" data-owner-back><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Kembali</button>
+      <div class="card">
+        <div class="section-title">Set Icon (JPG/MP4)</div>
+        <div class="form-row"><label class="form-label">File</label><input class="input" id="iconFile" type="file" accept="image/*,video/mp4"></div>
+        <div class="form-msg" id="iconMsg"></div>
+        <button class="btn" id="iconUpload">Upload</button>
+        <div id="iconPreview"></div>
+      </div>
+    </div>
+    <div class="panel-view" data-owner-view="users">
+      <button class="back-inline" data-owner-back><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>Kembali</button>
+      <div class="card">
+        <div class="section-title">Semua User</div>
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input class="search-input" id="userSearch" placeholder="Cari user...">
+        </div>
+      </div>
+      <div id="usersList"></div>
+    </div>
+    <footer class="footer">&copy; <span class="accent">@jaxxy</span></footer>
+  </section>
+
+</div>
+
+<nav class="bottom-nav" id="bottomNav">
+  <button class="bottom-btn active" data-nav="home"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span class="bn-label">Home</span></button>
+  <button class="bottom-btn" data-nav="gg"><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg><span class="bn-label">GG</span></button>
+</nav>
+
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-header">
+    <div class="drawer-brand">Xsource</div>
+    <button class="drawer-close" id="drawerClose"><svg viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+  </div>
+  <nav class="drawer-nav" id="drawerNav">
+    <button class="drawer-item active" data-page-target="home"><span class="num">1</span><span class="label">Home</span></button>
+    <button class="drawer-item" data-page-target="gg"><span class="num">2</span><span class="label">GG</span></button>
+    <button class="drawer-item" data-page-target="request"><span class="num">3</span><span class="label">Request Scrape</span></button>
+    <button class="drawer-item" data-page-target="room"><span class="num">4</span><span class="label">Room Source Web</span></button>
+    <button class="drawer-item" data-page-target="akun"><span class="num">5</span><span class="label">Akun Anda</span></button>
+    <button class="drawer-item" data-page-target="staff"><span class="num">6</span><span class="label">Kode Staff</span></button>
+    <button class="drawer-item" data-page-target="syarat"><span class="num">7</span><span class="label">Syarat Source Request</span></button>
+  </nav>
+  <div class="drawer-footer">&copy; @jaxxy</div>
+</aside>
+
+<div class="modal-overlay" id="modalReject">
+  <div class="modal">
+    <div class="modal-title">Alasan Penolakan</div>
+    <textarea class="textarea" id="rejectReason" maxlength="160"></textarea>
+    <div class="form-msg" id="rejectMsg"></div>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="rejectCancel">Batal</button>
+      <button class="btn" id="rejectSubmit">Tolak</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
